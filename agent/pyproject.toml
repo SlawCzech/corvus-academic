@@ -22,7 +22,7 @@ dependencies = [
     "pydantic-settings>=2.16.2",
     "pyjwt>=2.15.0",
     "redis>=7.4.1",
-    "sqlalchemy[asyncio]>=2.0.50",
+    "sqlalchemy[asyncio]>=2.1.9",
     "structlog>=25.5.0",
     "uvicorn>=0.54.0",
 ]
