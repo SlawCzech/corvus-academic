@@ -5,22 +5,22 @@ description = "Corvus app service — identity, document extraction, mentoring d
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
-    "fastapi>=0.162.0",
+    "fastapi>=0.165.0",
     "bcrypt>=4.3.0",
-    "pydantic-settings>=2.16.2",
-    "redis>=6.2.0",
+    "pydantic-settings>=2.16.3",
+    "redis>=8.2.0",
     "structlog>=25.5.0",
     "uvicorn>=0.54.0",
     "pyjwt>=2.15.0",
-    "sqlalchemy[asyncio]>=2.0.50",
+    "sqlalchemy[asyncio]>=2.1.9",
     "asyncpg>=0.32.0",
     "alembic>=1.20.1",
     "cryptography>=50.0.2",
-    "email-validator>=2.2.0",
-    "httpx>=0.28.1",
+    "email-validator>=2.4.0",
+    "httpx>=0.29.0",
     "pymupdf>=1.27.2.3",
     "python-docx>=1.2.0",
-    "python-multipart>=0.0.33",
+    "python-multipart>=0.0.34",
 ]
 
 [build-system]
@@ -34,12 +34,12 @@ packages = ["src"]
 dev = [
     "aiosqlite>=0.22.1",
     "fpdf2>=2.9.0",
-    "import-linter>=2.15",
+    "import-linter>=2.17",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
-    "pytest-asyncio>=1.4.1",
+    "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.17.3",
+    "ruff>=0.17.6",
 ]
 
 [tool.ruff]
