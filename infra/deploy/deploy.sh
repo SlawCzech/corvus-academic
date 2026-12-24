@@ -26,16 +26,20 @@ if [ "$target" = rollback ]; then
     target="$(cat "$PREVIOUS_FILE")"
 fi
 current="$(cat "$CURRENT_FILE" 2>/dev/null || true)"
+# The compose file refuses to load without a tag, `ps` included.
+export IMAGE_TAG="$target"
 
 healthy() {
     # Every service with a healthcheck reports healthy, and the site answers
-    # through Caddy — the path a browser takes.
-    local unhealthy
+    # through Caddy — the path a browser takes. A `ps` that fails says nothing
+    # about the containers, so it counts as not healthy.
+    local unhealthy restarting
     unhealthy="$("${COMPOSE[@]}" ps --format '{{.Service}} {{.Health}}' \
-        | awk '$2 != "" && $2 != "healthy" {print $1}')"
+        | awk '$2 != "" && $2 != "healthy" {print $1}')" || return 1
     [ -z "$unhealthy" ] || return 1
     # A container in a crash loop has no health to report — look for it too.
-    [ -z "$("${COMPOSE[@]}" ps --status restarting -q)" ] || return 1
+    restarting="$("${COMPOSE[@]}" ps --status restarting -q)" || return 1
+    [ -z "$restarting" ] || return 1
     set -a; . ./.env; set +a
     curl -fsS -m 10 "https://${CORVUS_DOMAIN}/api/health" >/dev/null
 }
@@ -52,8 +56,9 @@ deadline=$((SECONDS + WAIT_SECONDS))
 until healthy; do
     if [ $SECONDS -ge $deadline ]; then
         echo "deploy: $target is not healthy after ${WAIT_SECONDS}s" >&2
-        IMAGE_TAG="$target" "${COMPOSE[@]}" ps >&2
-        IMAGE_TAG="$target" "${COMPOSE[@]}" logs --tail 50 app agent agent-worker frontend >&2
+        # Diagnostics only: under `set -e` a failure here would skip the rollback.
+        "${COMPOSE[@]}" ps >&2 || true
+        "${COMPOSE[@]}" logs --tail 50 app agent agent-worker frontend >&2 || true
         if [ -n "$current" ] && [ "$current" != "$target" ]; then
             echo "deploy: rolling back to $current" >&2
             up "$current"
