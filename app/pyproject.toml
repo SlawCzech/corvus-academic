@@ -5,12 +5,12 @@ description = "Corvus app service — identity, document extraction, mentoring d
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
-    "fastapi>=0.165.0",
-    "bcrypt>=4.3.0",
-    "pydantic-settings>=2.16.3",
+    "fastapi>=0.166.0",
+    "bcrypt>=5.1.0",
+    "pydantic-settings>=2.16.4",
     "redis>=8.2.0",
     "structlog>=25.5.0",
-    "uvicorn>=0.55.0",
+    "uvicorn>=0.56.0",
     "pyjwt>=2.15.0",
     "sqlalchemy[asyncio]>=2.1.9",
     "asyncpg>=0.32.0",
@@ -39,7 +39,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.17.6",
+    "ruff>=0.17.7",
 ]
 
 [tool.ruff]
